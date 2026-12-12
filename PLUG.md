@@ -18,6 +18,19 @@ This library provides Obsidian Map View-like functionality to silverbullet.
         - linkedTo
         - linkedFrom
 
+## Geolinks
+
+A geolink is a markdown link with a `geo:` address, anywhere in a page:
+
+```markdown
+* [Zoca Pizzeria](geo:25.030572,121.552898) Da'an, thin crust #food | [Website](https://example.com)
+```
+
+- The link text is the marker's name; `geo:lat,lng` is its position (an optional third value is an image).
+- The rest of the line is the popup's note. `#tags` in it set the marker style (see `markers` below) and are left out of the note.
+- Anything after a `|` is left out of the popup entirely, so it can hold other links or private notes.
+- Pins come from SilverBullet's index. Pages that were indexed before the plug was installed show no pins until they are edited, or until you run `Space: Reindex`.
+
 ## Sample config structure
 
 Set this in your `CONFIG` page:
