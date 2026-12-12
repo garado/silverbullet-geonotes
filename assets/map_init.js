@@ -124,7 +124,15 @@
         ? cfg.tile.dark
         : cfg.tile.light)
       : cfg.tile;
-    L.tileLayer(tile.url, { maxZoom: tile.maxZoom }).addTo(map);
+    // The widget iframe inherits SilverBullet's "Referrer-Policy: same-origin",
+    // so tile requests would carry no Referer and OpenStreetMap's tile servers
+    // answer 403 ("Access blocked"). Send the origin, and show the attribution
+    // the tile providers require.
+    L.tileLayer(tile.url, {
+      maxZoom: tile.maxZoom,
+      attribution: tile.attribution,
+      referrerPolicy: 'strict-origin-when-cross-origin',
+    }).addTo(map);
 
     if (cfg.center.type === 'coords') {
       map.setView([cfg.center.lat, cfg.center.lng], cfg.center.zoom);
